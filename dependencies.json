@@ -1,0 +1,6 @@
+{
+  "pdf": ["https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.6.205.tgz", "e196561c11faacf04e224e177b5d792619136cec5bd2274d8c743e577239ebc7"],
+  "ocr": ["https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz", "ba584355515eaff877552022853c0e71f2cb70466e759d1d6940484929718ee0"],
+  "lang": ["https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/chi_sim.traineddata", "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730"],
+  "eng": ["https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata", "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"]
+}

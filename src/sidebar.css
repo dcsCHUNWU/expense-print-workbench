@@ -1,0 +1,39 @@
+#slip>.row:first-child{border:0;padding-bottom:6px;min-height:48px}
+#slip .slipScroll{padding:12px 17px 16px}
+.moneyBox{padding:15px 16px;background:linear-gradient(115deg,#e8f7f3,#eff7f6);border-radius:13px}
+.currency{display:flex;align-items:center;gap:7px;font-size:25px;color:#056557;margin:5px 0}
+#slip .currency #amount{border:0;background:transparent;font:650 32px/1.2 Arial,sans-serif;padding:0;margin:0;height:45px;letter-spacing:-.02em;border-radius:5px}
+#slip .currency #amount:focus{background:white}
+#slip .currency #amount::placeholder{font:500 20px 'Microsoft Yahei',sans-serif;color:#779b98}
+.moneyBox #upper{font-size:13px;margin:0;font-weight:500;border-top:1px solid #d5eae5;padding-top:9px}
+#slip label{font-weight:550;color:#3e5966;font-size:13px}
+.fieldPair{display:grid;grid-template-columns:1.18fr 1fr;gap:13px;margin:19px 0}
+.fieldPair>div{min-width:0}.fieldPair .row{gap:2px;flex-wrap:wrap}
+.fieldPair input{margin-top:7px;font-size:16px;font-weight:600}
+#slip .badge{font-size:10px;padding:2px 5px;white-space:nowrap}
+.paperBlock{border-top:1px solid var(--line);padding:16px 0 10px}
+.paperBlock>.row+.row{margin-top:6px}
+.stepper{display:flex;border:1px solid var(--line);align-items:center;border-radius:8px}
+.stepper button,#slip .stepper input{border:none;background:transparent;padding:4px;text-align:center;width:33px;height:33px;font-size:16px}
+#slip .stepper input{width:46px;font-size:14px;font-weight:600}
+.stepper button:hover{background:var(--wash)}.paperBlock .link{font-size:12px;padding:4px}
+#looseInfo{color:var(--amber);margin-top:3px}
+#alertLine{border:0;border-radius:8px;display:block;width:100%;white-space:normal;text-align:left;font-size:12px;line-height:1.5;background:#f3f6f8;color:#546976;font-weight:500;overflow-wrap:anywhere}
+#alertLine.critical{background:#fff4df;color:#924c19}
+#options{font-size:13px;margin:13px 0 0}
+#options summary{padding:6px 0;color:#436372}
+#options .totals{margin-top:8px}
+#options label,#options select{display:block;margin-top:9px}
+#metrics{gap:18px}
+@media(min-width:1151px) and (max-height:805px){
+#slip .slipScroll{padding:6px 14px 14px}.moneyBox{padding:11px 14px}.fieldPair{margin:12px 0}
+.paperBlock{padding:10px 0}.moneyBox #upper{padding-top:7px}#options{margin-top:7px}
+}
+@media(max-width:770px){
+#metrics{display:grid;grid-template-columns:auto auto;gap:0 5px}
+#metrics span:nth-child(2){display:inline}
+#metrics span{white-space:nowrap;font-size:11px}
+#metrics b,#metrics span:last-child b{margin:0 1px;font-size:13px}
+footer button{padding:9px 6px;font-size:12px}footer .actions{gap:4px}
+}
+@media(max-width:380px){footer svg{display:none}}

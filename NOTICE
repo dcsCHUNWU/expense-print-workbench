@@ -1,0 +1,25 @@
+Expense Print Workbench • Offline prototype
+Only the original project code and documentation are offered under MIT.
+Other projects retain their copyright and independent licenses.
+No ERP client, document template or financial sample from a deployment is included.
+
+Build inputs and exact SHA-256 digests are in dependencies.json.
+The generated HTML includes the license texts of the selected components.
+Retain those notices with any redistribution.
+
+Mozilla PDF.js (pdfjs-dist 5.6.205, legacy builds), Apache-2.0.
+https://github.com/mozilla/pdf.js
+Character maps, standard fonts and WASM codecs include separate license notices
+in the cmaps, standard_fonts and wasm folders of the pinned PDF.js package.
+core-js 3.48.0 (bundled), MIT. See licenses/core-js.txt.
+https://github.com/zloirock/core-js
+
+Tesseract.js-core 7.0.0 (LSTM), Apache-2.0.
+https://github.com/naptha/tesseract.js-core
+Tesseract OCR and tessdata_fast 4.1.0, simplified Chinese and English, Apache-2.0.
+https://github.com/tesseract-ocr/tesseract
+https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+Leptonica, libpng and zlib retain the terms in licenses/.
+https://github.com/DanBloomberg/leptonica
+https://github.com/pnggroup/libpng
+https://github.com/madler/zlib

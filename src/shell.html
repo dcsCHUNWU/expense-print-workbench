@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src blob: data:; img-src blob: data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>员工报销工作台 · 离线版</title>
+<style>/*STYLE*/</style></head>
+<body>
+<main id="app">
+<header>
+ <div class="brand"><span class="logo" data-icon="receipt"></span><h1>员工报销工作台</h1><span class="version">离线原型 · 暂停</span></div>
+ <div class="tools"><span class="secure" id="storage" data-icon="lock">检查本机存储</span><button class="link" data-icon="help" id="how">使用说明</button><button id="portable" class="link">工作档</button><button id="settings" class="link">设置</button><button class="primary" id="pull" data-icon="folder">分单导入</button></div>
+</header>
+<div id="bar"><nav><button id="drafts">草稿箱</button><button id="queue">待打印</button><button id="history">历史单据</button></nav>
+<div class="row" id="identity"><b id="recordTitle"></b><button id="mark" class="link">加入待打印</button></div>
+<div class="actions"><button id="detail" class="link">发票明细</button><button id="trip" class="link">编辑行程</button><button id="reset" data-icon="plus">新建报销</button><button id="travelNew">新建出差</button></div></div>
+<input id="pullPicker" type="file" multiple webkitdirectory hidden><input type="file" hidden id="restorePicker" accept=".json">
+<div class="workspace">
+ <nav id="tabs"><button data-view="files">材料清单</button><button data-view="preview">打印预览</button><button data-view="slip">粘贴单</button></nav>
+ <section id="files" class="panel">
+  <div class="row"><h2>材料清单 <small id="items"></small></h2><button id="expected" class="link" data-icon="list">应有清单</button></div>
+  <div id="drop" tabindex="0" role="button" aria-label="选择本地材料">
+   <svg class="illustration" width="112" height="80" viewBox="0 0 112 80" fill="none" aria-hidden="true">
+   <ellipse cx="56" cy="69" rx="48" ry="6" fill="#cee9e3"/><g transform="rotate(-13 45 45)"><rect x="24" y="12" width="40" height="53" rx="5" fill="#b8e1d7" stroke="#489e91"/><path d="M31 24h23M31 31h17" stroke="#489e91" stroke-width="3"/></g>
+   <g transform="rotate(9 60 36)"><path d="M40 9a5 5 0 0 1 5-5h31l10 10v44a5 5 0 0 1-5 5H40z" fill="white" stroke="#218475" stroke-width="1.7"/><path d="M75 5v11h10M48 31h28M48 38h22M48 47h12" stroke="#78b8ae" stroke-width="2.5"/><path d="M50 13l4 5 4-5M54 18v8m-5-7h10m-10 4h10" stroke="#13796b" stroke-width="1.8"/></g>
+   <path d="M20 45h28l5 5h37l-6 17a5 5 0 0 1-5 4H29a5 5 0 0 1-5-4z" fill="#138574"/><circle cx="87" cy="54" r="13" fill="#ffcb76" stroke="white" stroke-width="2"/><path d="M81 54h12m-6-6v12" stroke="#805621" stroke-width="2" stroke-linecap="round"/></svg>
+   <b id="dropText">将报销材料拖到这里</b><p>PDF、图片、ZIP · 可一次选择多份</p>
+   <div class="actions"><button class="primary" id="pick" data-icon="plus">导入文件</button><button id="folder" data-icon="folder">选择文件夹</button></div>
+  </div>
+  <input id="filePicker" type="file" multiple hidden><input id="folderPicker" type="file" multiple webkitdirectory hidden>
+  <div class="row mini"><span id="chosen"></span><div><button id="all" class="link">全选</button><button id="none" class="link">全不选</button></div></div>
+  <div id="list"></div>
+  <div id="sort" class="row"><button id="up" aria-label="上移" data-icon="up"></button><button id="down" aria-label="下移" data-icon="down"></button><button id="only">仅印此项</button><button id="edit">核对与分类</button><button id="remove" aria-label="移除" data-icon="trash"></button></div>
+  <div id="issues"><button id="review" class="row"><b data-icon="alert">打印前核对</b><span id="issueCount"></span></button><div id="hints"></div></div>
+ </section>
+ <section id="preview" class="panel">
+  <div class="row phead"><h2>打印预览</h2><div class="switch" aria-label="发票排版"><button id="one" aria-pressed="true">发票单张</button><button id="two" aria-pressed="false">发票双张</button></div></div>
+  <div id="stage"><canvas id="sheet" aria-label="组合 PDF 页面"></canvas><div id="busy" role="status">正在启动本地组件…</div></div>
+  <div class="pfoot"><div id="pageTitle"></div><div class="row"><div class="actions"><button id="prev" aria-label="上一页" data-icon="left"></button><strong id="pageNo"></strong><button id="next" aria-label="下一页" data-icon="right"></button></div>
+  <div class="actions"><button id="minus" aria-label="缩小" data-icon="minus"></button><button id="fit">适合整页</button><button id="plus" aria-label="放大" data-icon="plus"></button></div></div></div>
+ </section>
+ <section id="slip" class="panel">
+  <div class="row"><h2>打印填写</h2><button class="link" id="auto" data-icon="restore">恢复自动</button></div>
+<div class="slipScroll">
+<div class="moneyBox"><div class="row"><label for="amount">总金额</label><span class="badge" id="amtTag"></span></div>
+<div class="currency"><b>¥</b><input id="amount" placeholder="输入总额" inputmode="decimal" autocomplete="off"></div>
+<div id="upper"></div></div>
+<div class="fieldPair"><div><div class="row"><label for="person">报销人</label><span class="badge" id="personTag"></span></div><input id="person" placeholder="填写姓名" maxlength="20" autocomplete="off"></div>
+<div><div class="row"><label for="count">总张数</label><span class="badge" id="cntTag"></span></div><input id="count" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+<div class="paperBlock"><div class="row"><label for="loose">其他报销凭证</label><div class="stepper"><button id="less" aria-label="减一张">−</button><input id="loose" aria-label="未导入纸票张数" inputmode="numeric" maxlength="4"><button id="more" aria-label="加一张">＋</button></div></div>
+<div class="row"><small>仅填未导入的实物票</small><button class="link" id="breakdown">选填明细 ›</button></div><div id="looseInfo" class="note"></div></div>
+<button id="alertLine"></button>
+<details id="options"><summary>金额与计数依据</summary>
+<div class="totals"><div class="row"><span>套打报销合计</span><b id="total"></b></div><div class="row"><span>发票票面合计</span><strong id="face"></strong></div><div class="row"><span>凭证合计</span><strong id="actual"></strong></div><div class="row"><span>税额合计</span><strong id="tax"></strong></div><div class="row"><span>补助（已含）</span><strong id="allow"></strong></div><div id="otherTotals"></div></div>
+<label>总金额依据<select id="basis"><option>套打报销合计</option><option>实际凭证合计</option><option>申请报销金额</option><option>核定报销金额</option><option>自动汇总发票与其他凭证</option></select></label><div id="origin" class="note"></div>
+<label>总张数依据<select id="counting"><option>导入凭证份数 ＋ 实物</option><option>导入凭证原页数 ＋ 实物</option></select></label>
+<p class="note">手填总数替代自动值。负责人、审核人留空。粘贴单版式请以实物为准。</p>
+</details>
+</div>
+ </section>
+</div>
+<footer><div id="metrics"></div><div class="actions"><span class="advice">建议 A4 单面 · 每张纸 1 页</span><button id="print" data-icon="print" disabled>打印</button><button id="export" data-icon="download" class="primary" disabled>导出 PDF</button></div></footer>
+</main>
+<dialog id="modal"><div class="row dialogHead"><h2 id="dialogTitle"></h2><button id="close" data-icon="close" aria-label="关闭"></button></div><div id="dialogBody"></div><div id="dialogFoot"></div></dialog>
+<div id="toast" role="status" hidden></div><div id="paper"></div>
+<template id="helpText">
+<h3>本机工作台</h3><p>新建出差可编辑并单独导出行程草稿。新单根据去重后的凭证自动填写金额，大写同步。手填值优先。导出及调起打印会留存当时的预览，系统取消不会记作已打印。正式申请仍由本人在原系统办理。</p><h3>一笔报销，按顺序整理</h3>
+<p>先从原系统取得本人有权使用的正式套打 PDF，再导入发票和证明附件。可多选文件、选择文件夹或导入普通 ZIP。每张发票独立一个文件，多页发票保留在同一 PDF。点击材料行定位，点「核对与分类」对照原件补填或改分类。</p>
+<h3>逐项核对</h3><p>文字型 PDF 尝试读取字段，置信度仅代表识别结果，不验真。图片及无文字的扫描 PDF 首页会在本机 OCR。模糊、红字、冲突或缺项时请对照原件处理。Word、Excel、OFD、XML、复杂表单、加密材料请先在本机取得可打印 PDF。原件签章、边缘、二维码请放大检查。无可靠清单时显示未核对齐全。</p>
+<h3>补打与排版</h3><p>选中一行点「仅印此项」可补打。取消勾选只影响本次输出。双张仅合并相邻、适合缩放的横版单页票，可指定某票独占。整单粘贴值不因补打改变。恢复自动会清除三项手填值。</p>
+<h3>本地处理</h3><p>导入与排版离线运行。本原型不连接报销系统。在当前浏览器本地保存草稿、原件和历史。请在个人设备使用，换路径、清理浏览器或换电脑前导出工作档。“分单导入”按一级子目录分别建立待打印记录。未导入的纸质凭证可直接填数量，金额明细选填，总张数手填后替代自动数。点设置填写本人姓名。电子原件请另行保留。打印如有异常，可导出同一 PDF 后用系统阅读器打印。</p>
+<details><summary>离线组件和开源许可</summary><pre>@@NOTICE@@</pre></details>
+</template>
+<noscript>请使用启用 JavaScript 的桌面浏览器打开。</noscript>
+<script>setTimeout(()=>{if(!window.appReady)document.getElementById('busy').textContent='本地组件未能启动，请用近期版本的 Safari、Chrome 或 Edge 重新打开完整 HTML。'},9000)</script>
+<!--BUNDLE-->
+</body></html>

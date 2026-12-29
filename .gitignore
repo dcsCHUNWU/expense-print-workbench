@@ -1,0 +1,19 @@
+# Only the public source tree should be tracked.
+/build/
+/node_modules/
+/.env*
+**/__pycache__/
+*.pyc
+*.pdf
+*.png
+*.jpg
+*.zip
+*.log
+*.exe
+*.wasm
+*.docx
+*.xlsx
+*.traineddata
+*.tgz
+*.gz
+.DS_Store
